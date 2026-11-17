@@ -9,7 +9,8 @@ public class BallController : MonoBehaviour
     Rigidbody2D _rb;
     AudioSource _audioSource;
     AudioSource _audioSourcepoints;
-    AudioClip _audioClip;
+    public AudioClip audioClip;
+    public AudioClip audio_Clip;
     float _lastHorizontalDirection = 1f;
 
     public float timeAlive = 0f;
@@ -89,19 +90,28 @@ public class BallController : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if(collision.gameObject.CompareTag("wall_r"))
+        if (collision.gameObject.tag == "wall_r")
         {
             
             gameManager.PuntosP1++;
             LaunchBall(-1);
+            _audioSource.clip = audioClip;
+            _audioSource.Play();
         }
-        if (collision.gameObject.CompareTag("wall_l"))
+        if (collision.gameObject.tag == "wall_l")
         {
             
             gameManager.PuntosP2++;
             LaunchBall(1);
+            _audioSource.clip = audioClip;
+            _audioSource.Play();
         }
-        _audioSource.Play();
+        if (collision.gameObject.tag == "player")
+        {
+            _audioSource.clip = audio_Clip;
+            _audioSource.Play();
+        }
+
         _audioSource.pitch = Random.Range(0.8f, 1.2f);
         gameManager.UpdatePointsText();
  

@@ -6,6 +6,9 @@ TagManager:
   tags:
   - wall_r
   - wall_l
+  - player_1
+  - player_2
+  - player
   layers:
   - Default
   - TransparentFX
